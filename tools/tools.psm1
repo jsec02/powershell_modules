@@ -132,7 +132,7 @@ function Get-CPU {
     [CmdletBinding()]
     param()
 
-    Get-CimInstance -Namespace Root\CIMv2 -Query 'SELECT * FROM Win32_SystemProcessor' |  ForEach-Object {
+    Get-CimInstance -Namespace Root\CIMv2 -Query 'SELECT * FROM Win32_Processor' |  ForEach-Object {
         [PSCustomObject]@{
             'DeviceID' = $_.DeviceID
             'Name' = $_.Name
