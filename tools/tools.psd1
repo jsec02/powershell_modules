@@ -71,19 +71,19 @@
     # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
     FunctionsToExport = @(
         # Help
-        'Get-CommandParameters'
-        'Get-CommandExamples'
+        'Get-CommandParameter'
+        'Get-CommandExample'
 
         # winget
-        'Update-Packages'
+        'Update-Package'
 
         # git
         'Get-GitStatus'
         'Update-GitMaster'
 
         # Processes
-        'Get-GroupedProcesses'
-        'Get-SortedGroupedProcesses'
+        'Get-GroupedProcess'
+        'Get-SortedGroupedProcess'
 
         # CIM
         'Get-CimChildNamespace'
@@ -110,7 +110,7 @@
         'Get-DirectorySize'
 
         # Programs
-        'Get-InstalledPrograms'
+        'Get-InstalledProgram'
     )
 
     # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.

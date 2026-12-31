@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 
 # ===================================== HELP =====================================
 
-function Get-CommandParameters {
+function Get-CommandParameter {
     [CmdletBinding()]
     param(
         [string]$Command
@@ -15,7 +15,7 @@ function Get-CommandParameters {
     Get-Help -Name $Command -Parameter *
 }
 
-function Get-CommandExamples {
+function Get-CommandExample {
     [CmdletBinding()]
     param(
         [string]$Command
@@ -24,19 +24,19 @@ function Get-CommandExamples {
     Get-Help -Name $Command -Example
 }
 
-Set-Alias -Name gcp -Value Get-CommandParameters
-Set-Alias -Name gce -Value Get-CommandExamples
+Set-Alias -Name gcp -Value Get-CommandParameter
+Set-Alias -Name gce -Value Get-CommandExample
 
 # ==================================== WINGET ====================================
 
-function Update-Packages {
+function Update-Package {
     [CmdletBinding()]
     param()
 
     Get-WinGetPackage | Where-Object -Property IsUpdateAvailable | Update-WinGetPackage -Mode Silent
 }
 
-Set-Alias -Name up -Value Update-Packages
+Set-Alias -Name up -Value Update-Package
 
 # ===================================== GIT ======================================
 
@@ -53,7 +53,7 @@ Set-Alias -Name gpom -Value Update-GitMaster
 
 # ================================== PROCESSES ===================================
 
-function Get-GroupedProcesses {
+function Get-GroupedProcess {
     [CmdletBinding()]
     param()
 
@@ -69,7 +69,7 @@ function Get-GroupedProcesses {
     }
 }
 
-function Get-SortedGroupedProcesses {
+function Get-SortedGroupedProcess {
     [CmdletBinding()]
     param(
         [string]$SortBy = 'WS(M)'
@@ -78,7 +78,7 @@ function Get-SortedGroupedProcesses {
     Get-GroupedProcesses | Sort-Object -Property $SortBy -Descending
 }
 
-Set-Alias -Name ps -Value Get-SortedGroupedProcesses
+Set-Alias -Name ps -Value Get-SortedGroupedProcess
 
 # ===================================== CIM ======================================
 
@@ -245,7 +245,7 @@ function Get-DirectorySize {
 
 # =================================== PROGRAMS ===================================
 
-function Get-InstalledPrograms {
+function Get-InstalledProgram {
     [CmdletBinding()]
     param(
         [ValidateSet('All', 'User', 'System')]
@@ -278,19 +278,19 @@ function Get-InstalledPrograms {
 $ModuleMemberParameters = @{
     Function = @(
         # Help
-        'Get-CommandParameters'
-        'Get-CommandExamples'
+        'Get-CommandParameter'
+        'Get-CommandExample'
 
         # winget
-        'Update-Packages'
+        'Update-Package'
 
         # git
         'Get-GitStatus'
         'Update-GitMaster'
 
         # Processes
-        'Get-GroupedProcesses'
-        'Get-SortedGroupedProcesses'
+        'Get-GroupedProcess'
+        'Get-SortedGroupedProcess'
 
         # CIM
         'Get-CimChildNamespace'
@@ -317,7 +317,7 @@ $ModuleMemberParameters = @{
         'Get-DirectorySize'
 
         # Programs
-        'Get-InstalledPrograms'
+        'Get-InstalledProgram'
     )
 
     Alias = @(
